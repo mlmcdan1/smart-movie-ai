@@ -11,10 +11,11 @@ type Movie = {
   vote_average?: number;
 };
 
-const FALLBACK_IMAGE = '/banner.jpg';
+const FALLBACK_IMAGE = '/images/ImageBackground.jpg';
 
 export default function Hero() {
   const [movie, setMovie] = useState<Movie | null>(null);
+  const [imageLoaded, setImageLoaded] = useState(false);
 
   useEffect(() => {
     async function fetchMovie() {
@@ -53,8 +54,12 @@ export default function Hero() {
         <img
           src={background}
           alt={movie?.title || 'Featured film backdrop'}
-          className="h-full w-full object-cover transition duration-700 ease-out"
+          loading="eager"
+          decoding="async"
+          onLoad={() => setImageLoaded(true)}
+          className={`h-full w-full object-cover transition duration-700 ease-out ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
         />
+        {!imageLoaded && <div className="absolute inset-0 animate-pulse bg-white/[0.04]" aria-hidden />}
         <div className="absolute inset-0 bg-gradient-to-tr from-black via-black/70 to-transparent" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.25),_transparent_55%)]" />
       </div>

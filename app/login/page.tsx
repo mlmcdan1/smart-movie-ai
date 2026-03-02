@@ -51,6 +51,9 @@ export default function LoginPage() {
               to complete login.
             </p>
           </div>
+          <div className="rounded-2xl border border-amber-300/40 bg-amber-300/10 px-4 py-3 text-sm text-amber-200">
+            Didn&apos;t see it? Check your spam or promotions folder.
+          </div>
           <button
             onClick={() => {
               setSubmitted(false);

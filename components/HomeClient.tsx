@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { FiLoader } from 'react-icons/fi';
 import Hero from './Hero';
 import MovieRow from './MovieRow';
@@ -15,15 +14,8 @@ import {
 
 export default function HomeClient() {
   const { user, loading } = useAuth();
-  const router = useRouter();
   const [movies, setMovies] = useState<any[]>([]);
   const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    if (!loading && !user) {
-      router.push('/login');
-    }
-  }, [loading, user, router]);
 
   useEffect(() => {
     async function loadMovies() {
